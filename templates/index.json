@@ -206,7 +206,7 @@
         "mobile_only": true,
         "logo": "shopify://shop_images/omv-logo-transparent.png",
         "logo_text": "OMV",
-        "claim": "Проверен партньор",
+        "claim": "Верифициран партньор",
         "show_stars": true,
         "strip_full_width": true,
         "radius": 12,
