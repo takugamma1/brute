@@ -1,0 +1,504 @@
+{%- comment -%}
+  brut(e) swipeable product cards.
+  Centred heading, a horizontal swipe row of photo cards (title, subtitle,
+  optional checklist, price button) and pagination dots.
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = 'brute-cards-' | append: section.id
+  render 'brute-fonts', preload: false
+-%}
+
+<style>
+  #{{ uid }} {
+    --bp-bg: {{ section.settings.background_color }};
+    --bp-heading: {{ section.settings.heading_color }};
+    --bp-accent: {{ section.settings.accent_color }};
+    --bp-radius: {{ section.settings.radius }}px;
+    --bp-pad-top: {{ section.settings.padding_top }}px;
+    --bp-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+</style>
+
+<div
+  id="{{ uid }}"
+  class="brute-cards{% if section.settings.mobile_only %} brute-cards--mobile-only{% endif %}"
+  data-brute-cards
+  {% if request.locale.primary and request.locale.iso_code != 'bg' %}lang="bg"{% endif %}
+>
+  {%- if section.settings.heading != blank -%}
+    <h2 class="brute-cards__heading">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+
+  <div class="brute-cards__track" data-brute-cards-track tabindex="0" role="group" aria-label="{{ section.settings.heading | escape }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign image = block.settings.image
+        assign lines = block.settings.list | newline_to_br | split: '<br />'
+      -%}
+      <article class="brute-cards__card brute-cards__card--{{ block.settings.content_position }}" data-brute-cards-slide {{ block.shopify_attributes }}>
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 1100
+            | image_tag:
+              widths: '280, 420, 560, 840, 1100',
+              sizes: '(min-width: 750px) 320px, 66vw',
+              loading: 'lazy',
+              alt: block.settings.title | escape,
+              class: 'brute-cards__image'
+          }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'brute-cards__image brute-cards__placeholder' }}
+        {%- endif -%}
+
+        <div class="brute-cards__content">
+          {%- if block.settings.title != blank -%}
+            <h3 class="brute-cards__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <p class="brute-cards__subtitle">{{ block.settings.subtitle | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.list != blank -%}
+            <ul class="brute-cards__list" role="list">
+              {%- for line in lines -%}
+                {%- assign parts = line | strip | split: '|' -%}
+                {%- if parts[0] == blank -%}{%- continue -%}{%- endif -%}
+                <li class="brute-cards__item">
+                  <svg class="brute-cards__check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect width="20" height="20" rx="4" fill="currentColor"/><path d="m5.5 10.3 3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="brute-cards__item-text">
+                    <span class="brute-cards__item-name">{{ parts[0] | strip | escape }}</span>
+                    {%- if parts[1] != blank -%}
+                      <span class="brute-cards__item-prices">
+                        <span class="brute-cards__item-price">{{ parts[1] | strip | escape }}</span>
+                        {%- if parts[2] != blank %}
+                          <s class="brute-cards__item-compare">{{ parts[2] | strip | escape }}</s>
+                        {%- endif -%}
+                      </span>
+                    {%- endif -%}
+                  </span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        {%- if block.settings.price != blank or block.settings.button_label != blank -%}
+          <a class="brute-cards__button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            {%- if block.settings.button_label != blank -%}
+              <span>{{ block.settings.button_label | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.compare_price != blank -%}
+              <s class="brute-cards__compare">{{ block.settings.compare_price | escape }}</s>
+            {%- endif -%}
+            {%- if block.settings.price != blank -%}
+              <span class="brute-cards__price">{{ block.settings.price | escape }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="brute-cards__dots" data-brute-cards-dots>
+      {%- for block in section.blocks -%}
+        <button type="button" class="brute-cards__dot{% if forloop.first %} is-active{% endif %}" aria-label="{{ forloop.index }} / {{ section.blocks.size }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .brute-cards {
+    background-color: var(--bp-bg);
+    padding: var(--bp-pad-top) 0 var(--bp-pad-bottom);
+    font-feature-settings: 'locl' 0;
+  }
+
+  .brute-cards > .brute-cards__heading {
+    margin: 0 16px 14px;
+    text-align: center;
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.625rem, 8vw, 2.75rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--bp-heading);
+    text-wrap: balance;
+  }
+
+  .brute-cards__track {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .brute-cards__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brute-cards__track:focus-visible {
+    outline: 2px solid var(--bp-heading);
+    outline-offset: 2px;
+  }
+
+  .brute-cards__card {
+    position: relative;
+    flex: 0 0 66%;
+    max-width: 320px;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--bp-radius);
+    overflow: hidden;
+    scroll-snap-align: start;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 5cqi;
+    background: #111614;
+    color: #fff;
+    isolation: isolate;
+  }
+
+  .brute-cards__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  .brute-cards__placeholder {
+    fill: #2b3633;
+  }
+
+  /* Legibility gradients: bottom always, top when the text sits on top */
+  .brute-cards__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent 48%, rgb(0 0 0 / 0.8) 88%);
+  }
+
+  .brute-cards__card--top::after {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.55) 34%, transparent 52%),
+      linear-gradient(to bottom, transparent 74%, rgb(0 0 0 / 0.7) 96%);
+  }
+
+  .brute-cards__card--top .brute-cards__content {
+    margin-bottom: auto;
+  }
+
+  .brute-cards__content > .brute-cards__title {
+    margin: 0;
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
+    font-weight: 500;
+    font-size: max(1.125rem, 8.6cqi);
+    line-height: 1.12;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+  }
+
+  .brute-cards__content > .brute-cards__subtitle {
+    margin: 1.6cqi 0 0;
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+    font-weight: 500;
+    font-size: max(0.75rem, 5cqi);
+    line-height: 1.3;
+    color: #fff;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+  }
+
+  .brute-cards__list {
+    list-style: none;
+    margin: 4cqi 0 0;
+    padding: 0;
+    display: grid;
+    gap: 3cqi;
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+  }
+
+  .brute-cards__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 3cqi;
+  }
+
+  .brute-cards__check {
+    flex: none;
+    width: max(14px, 6cqi);
+    height: max(14px, 6cqi);
+    margin-top: 0.3cqi;
+    color: var(--bp-accent);
+  }
+
+  .brute-cards__item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6cqi;
+    min-width: 0;
+  }
+
+  .brute-cards__item-name {
+    font-weight: 600;
+    font-size: max(0.75rem, 5cqi);
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .brute-cards__item-prices {
+    font-weight: 500;
+    font-size: max(0.75rem, 4.8cqi);
+    line-height: 1.2;
+  }
+
+  .brute-cards__item-price {
+    color: var(--bp-accent);
+  }
+
+  .brute-cards__item-compare {
+    margin-left: 0.4em;
+    color: rgb(255 255 255 / 0.62);
+  }
+
+  .brute-cards__button {
+    margin-top: 5cqi;
+    min-height: max(44px, 16cqi);
+    padding: 2cqi 3cqi;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 0.45em;
+    border-radius: max(8px, 3.4cqi);
+    background: #fff;
+    color: #111614;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+    font-weight: 600;
+    font-size: max(0.75rem, 5.1cqi);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+
+  .brute-cards__button:active {
+    transform: scale(0.98);
+  }
+
+  .brute-cards__button:focus-visible {
+    outline: 2px solid var(--bp-accent);
+    outline-offset: 2px;
+  }
+
+  .brute-cards__compare {
+    color: #6b7270;
+    font-weight: 500;
+  }
+
+  .brute-cards__price {
+    color: #0b7a3b;
+    font-weight: 700;
+  }
+
+  .brute-cards__dots {
+    margin-top: 6px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .brute-cards__dot {
+    position: relative;
+    width: 24px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .brute-cards__dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bp-heading);
+    opacity: 0.22;
+    transition: opacity 0.2s ease, width 0.2s ease;
+  }
+
+  .brute-cards__dot.is-active::before {
+    opacity: 1;
+    width: 18px;
+    border-radius: 4px;
+  }
+
+  .brute-cards__dot:focus-visible {
+    outline: 2px solid var(--bp-heading);
+    outline-offset: -4px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .brute-cards--mobile-only {
+      display: none;
+    }
+
+    .brute-cards__track {
+      justify-content: safe center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brute-cards__button,
+    .brute-cards__dot::before {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function init(root) {
+      if (root.dataset.bruteCardsReady) return;
+      root.dataset.bruteCardsReady = '1';
+      var track = root.querySelector('[data-brute-cards-track]');
+      var slides = root.querySelectorAll('[data-brute-cards-slide]');
+      var dots = root.querySelectorAll('.brute-cards__dot');
+      if (!track || !dots.length) return;
+
+      function setActive(index) {
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === index);
+          if (i === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        if (max <= 0) return setActive(0);
+        if (track.scrollLeft >= max - 2) return setActive(slides.length - 1);
+        var best = 0;
+        var bestDist = Infinity;
+        var origin = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft || 0);
+        slides.forEach(function (slide, i) {
+          var dist = Math.abs(slide.getBoundingClientRect().left - origin);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        setActive(best);
+      }
+
+      var ticking = false;
+      track.addEventListener(
+        'scroll',
+        function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            ticking = false;
+            update();
+          });
+        },
+        { passive: true }
+      );
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () {
+          var slide = slides[i];
+          if (!slide) return;
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var left = slide.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || 0);
+          track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+
+      update();
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-brute-cards]').forEach(init);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+    else initAll();
+    document.addEventListener('shopify:section:load', initAll);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "brut(e) product cards",
+  "tag": "div",
+  "class": "brute-cards-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Нашите уникални продукти" },
+    { "type": "range", "id": "radius", "label": "Card corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 20 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#FFFFFF" },
+    { "type": "color", "id": "heading_color", "label": "Heading and dots", "default": "#000000" },
+    { "type": "color", "id": "accent_color", "label": "Checklist accent", "default": "#3CC868" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 2:3 works best." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Заглавие" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        {
+          "type": "textarea",
+          "id": "list",
+          "label": "Checklist",
+          "info": "One item per line: Name | price | old price"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Text position",
+          "options": [
+            { "value": "bottom", "label": "Bottom" },
+            { "value": "top", "label": "Top" }
+          ],
+          "default": "bottom"
+        },
+        { "type": "text", "id": "button_label", "label": "Button text", "default": "Само за" },
+        { "type": "text", "id": "price", "label": "Price", "default": "€16" },
+        { "type": "text", "id": "compare_price", "label": "Old price (crossed out)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "brut(e) product cards",
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }]
+    }
+  ]
+}
+{% endschema %}

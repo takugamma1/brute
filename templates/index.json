@@ -54,6 +54,68 @@
         "heading_color": "#000000"
       }
     },
+    "brute_product_cards": {
+      "type": "brute-product-cards",
+      "blocks": {
+        "card_business": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/brute-card-business-pro.jpg",
+            "title": "За бизнес пространства",
+            "subtitle": "Професионално ароматизиране",
+            "list": "",
+            "content_position": "bottom",
+            "button_label": "Само за",
+            "price": "€16",
+            "compare_price": "€20",
+            "link": "shopify://collections/all"
+          }
+        },
+        "card_parfum": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/brute-card-unisex-parfum.jpg",
+            "title": "За него & за нея",
+            "subtitle": "Unisex парфюм",
+            "list": "",
+            "content_position": "bottom",
+            "button_label": "Само за",
+            "price": "€41",
+            "compare_price": "€49",
+            "link": "shopify://collections/all"
+          }
+        },
+        "card_propack": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/brute-card-green-pro-pack.jpg",
+            "title": "Green PRO PACK",
+            "subtitle": "",
+            "list": "Ароматизатор - Euphoria | €14,00\n66 Кърпи Brut(e) | €2,50 | €5,00\nСпрей за уста 96.7% Organic | €3,50 | €6,50",
+            "content_position": "top",
+            "button_label": "Само за",
+            "price": "€20",
+            "compare_price": "€25,50",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "card_business",
+        "card_parfum",
+        "card_propack"
+      ],
+      "settings": {
+        "mobile_only": true,
+        "heading": "Нашите уникални продукти",
+        "radius": 14,
+        "padding_top": 16,
+        "padding_bottom": 20,
+        "background_color": "#ffffff",
+        "heading_color": "#000000",
+        "accent_color": "#3cc868"
+      }
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -258,6 +320,7 @@
   "order": [
     "brute_hero_mobile",
     "brute_best_sellers_card",
+    "brute_product_cards",
     "product_list_fa6P9H"
   ]
 }
