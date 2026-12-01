@@ -60,8 +60,20 @@
   <div class="brute-videos__body{% if section.settings.about_heading != blank or section.settings.about_text != blank %} brute-videos__body--with-about{% endif %}">
     {%- if section.settings.about_heading != blank or section.settings.about_text != blank -%}
       <div class="brute-videos__about">
-        {%- if section.settings.about_eyebrow != blank -%}
-          <p class="brute-videos__about-eyebrow">{{ section.settings.about_eyebrow | escape }}</p>
+        {%- if section.settings.about_eyebrow != blank or section.settings.show_avatars -%}
+          <div class="brute-videos__about-proof">
+            {%- if section.settings.show_avatars -%}
+              <span class="brute-videos__avatars" aria-hidden="true">
+                {%- for i in (1..4) -%}
+                  {%- assign avatar_file = 'brute-avatar-' | append: i | append: '.jpg' -%}
+                  <img class="brute-videos__avatar" src="{{ avatar_file | asset_url }}" alt="" width="96" height="96" loading="lazy">
+                {%- endfor -%}
+              </span>
+            {%- endif -%}
+            {%- if section.settings.about_eyebrow != blank -%}
+              <p class="brute-videos__about-eyebrow">{{ section.settings.about_eyebrow | escape }}</p>
+            {%- endif -%}
+          </div>
         {%- endif -%}
         {%- if section.settings.about_heading != blank -%}
           <h2 class="brute-videos__about-heading">{{ section.settings.about_heading | escape }}</h2>
@@ -208,8 +220,33 @@
     color: var(--bv-about-text, #0b0f0e);
   }
 
-  .brute-videos__about > .brute-videos__about-eyebrow {
-    margin: 0 0 8px;
+  .brute-videos__about-proof {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+  }
+
+  .brute-videos__avatars {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .brute-videos__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    background: #d9dedc;
+  }
+
+  .brute-videos__avatar + .brute-videos__avatar {
+    margin-left: -10px;
+  }
+
+  .brute-videos__about-proof > .brute-videos__about-eyebrow {
+    margin: 0;
     font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
     font-weight: 600;
     font-size: 0.875rem;
@@ -443,9 +480,22 @@
       margin: 0;
     }
 
-    .brute-videos__about > .brute-videos__about-eyebrow {
+    .brute-videos__about-proof {
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brute-videos__about-proof > .brute-videos__about-eyebrow {
       font-size: 1rem;
-      margin-bottom: 12px;
+    }
+
+    .brute-videos__avatar {
+      width: 42px;
+      height: 42px;
+    }
+
+    .brute-videos__avatar + .brute-videos__avatar {
+      margin-left: -12px;
     }
 
     .brute-videos__about > .brute-videos__about-heading {
@@ -582,6 +632,12 @@
     {
       "type": "header",
       "content": "About text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_avatars",
+      "label": "Show client photo bubbles",
+      "default": true
     },
     {
       "type": "text",
