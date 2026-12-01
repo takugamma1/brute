@@ -11,42 +11,8 @@
   "sections": {
     "brute_hero_mobile": {
       "type": "brute-hero-mobile",
-      "blocks": {
-        "usp_natural": {
-          "type": "usp",
-          "settings": {
-            "icon": "natural",
-            "label": "Изцяло\nнатурални"
-          }
-        },
-        "usp_quality": {
-          "type": "usp",
-          "settings": {
-            "icon": "quality",
-            "label": "Качествени\nсъставки"
-          }
-        },
-        "usp_price": {
-          "type": "usp",
-          "settings": {
-            "icon": "price",
-            "label": "Достъпни\nцени"
-          }
-        },
-        "usp_fresh": {
-          "type": "usp",
-          "settings": {
-            "icon": "fresh",
-            "label": "Ободряващи\nаромати"
-          }
-        }
-      },
-      "block_order": [
-        "usp_natural",
-        "usp_quality",
-        "usp_price",
-        "usp_fresh"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "mobile_only": true,
         "image": "shopify://shop_images/brute-hero-mobile-photo.jpg",
@@ -62,8 +28,6 @@
         "button_link": "shopify://collections/all",
         "usp_layout": "grid",
         "icon_color": "accent",
-        "heading_font": "oswald_n5",
-        "body_font": "montserrat_n5",
         "background_color": "#050f0e",
         "text_color": "#ffffff",
         "accent_color": "#3cc868",
