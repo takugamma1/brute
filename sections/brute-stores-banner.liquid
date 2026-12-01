@@ -1,7 +1,7 @@
 {%- comment -%}
   brut(e) "find us in stores" closing banner.
   Photo that fades into a dark background, a two-line headline,
-  a big number over a field of glowing dots, and a closing line.
+  and two counting-up stats side by side.
 {%- endcomment -%}
 
 {%- liquid
@@ -57,29 +57,23 @@
         </h2>
       {%- endif -%}
 
-      <div class="brute-stores__stat">
-        <svg class="brute-stores__dots" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-          <g fill="currentColor">
-            <circle cx="22" cy="58" r="3"/><circle cx="48" cy="96" r="2.4"/><circle cx="36" cy="134" r="3"/><circle cx="64" cy="48" r="2.4"/>
-            <circle cx="74" cy="118" r="4.2"/><circle cx="62" cy="160" r="2.4"/><circle cx="96" cy="74" r="3"/><circle cx="104" cy="146" r="2.4"/>
-            <circle cx="92" cy="182" r="3"/><circle cx="126" cy="36" r="2.4"/><circle cx="134" cy="170" r="3"/><circle cx="152" cy="24" r="3"/>
-            <circle cx="166" cy="184" r="2.4"/><circle cx="184" cy="40" r="2.4"/><circle cx="196" cy="166" r="3"/><circle cx="214" cy="60" r="3"/>
-            <circle cx="222" cy="140" r="2.4"/><circle cx="238" cy="30" r="2.4"/><circle cx="246" cy="104" r="3"/><circle cx="250" cy="176" r="2.4"/>
-            <circle cx="268" cy="66" r="3"/><circle cx="276" cy="134" r="3.6"/><circle cx="292" cy="44" r="2.4"/><circle cx="298" cy="98" r="3"/>
-            <circle cx="304" cy="160" r="2.4"/><circle cx="18" cy="100" r="2.4"/><circle cx="118" cy="110" r="2.4"/><circle cx="206" cy="104" r="2.4"/>
-          </g>
-        </svg>
-        {%- if section.settings.number != blank -%}
-          <p class="brute-stores__number">{{ section.settings.number | escape }}</p>
+      <div class="brute-stores__stats" data-brute-count-group>
+        {%- if section.settings.stat1_number != blank -%}
+          <div class="brute-stores__stat">
+            <p class="brute-stores__number" data-brute-count>{{ section.settings.stat1_number | escape }}</p>
+            <p class="brute-stores__number-label">{{ section.settings.stat1_label | escape }}</p>
+          </div>
         {%- endif -%}
-        {%- if section.settings.number_label != blank -%}
-          <p class="brute-stores__number-label">{{ section.settings.number_label | escape }}</p>
+        {%- if section.settings.stat1_number != blank and section.settings.stat2_number != blank -%}
+          <span class="brute-stores__divider" aria-hidden="true"></span>
+        {%- endif -%}
+        {%- if section.settings.stat2_number != blank -%}
+          <div class="brute-stores__stat">
+            <p class="brute-stores__number" data-brute-count>{{ section.settings.stat2_number | escape }}</p>
+            <p class="brute-stores__number-label">{{ section.settings.stat2_label | escape }}</p>
+          </div>
         {%- endif -%}
       </div>
-
-      {%- if section.settings.footer_text != blank -%}
-        <p class="brute-stores__footer">{{ section.settings.footer_text | escape }}</p>
-      {%- endif -%}
     </div>
   </div>
 </section>
@@ -100,7 +94,7 @@
 
   .brute-stores__media {
     position: relative;
-    aspect-ratio: 1 / 1.12;
+    aspect-ratio: 1100 / 1060;
     overflow: hidden;
   }
 
@@ -109,7 +103,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 20%;
+    object-position: 50% 50%;
   }
 
   .brute-stores__placeholder {
@@ -139,8 +133,8 @@
 
   .brute-stores__content {
     position: relative;
-    margin-top: -6cqi;
-    padding: 0 5cqi 9cqi;
+    margin-top: -9cqi;
+    padding: 0 5cqi 8cqi;
     text-align: center;
   }
 
@@ -151,7 +145,7 @@
     align-items: center;
     font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
     font-weight: 500;
-    font-size: max(1.5rem, 7.4cqi);
+    font-size: max(1.25rem, 6.4cqi);
     line-height: 1.14;
     text-transform: uppercase;
     color: var(--bs-text);
@@ -162,52 +156,42 @@
     color: var(--bs-accent);
   }
 
-  .brute-stores__stat {
-    position: relative;
-    margin-top: 5cqi;
-    padding: 9cqi 0 8cqi;
+  .brute-stores__stats {
+    margin-top: 6cqi;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 6cqi;
   }
 
-  .brute-stores__dots {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    color: var(--bs-accent);
-    filter: drop-shadow(0 0 5px var(--bs-accent));
-    opacity: 0.85;
+  .brute-stores__stat {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .brute-stores__divider {
+    flex: none;
+    width: 1px;
+    background: var(--bs-text);
+    opacity: 0.3;
   }
 
   .brute-stores__stat > .brute-stores__number {
-    position: relative;
     margin: 0;
     font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
     font-weight: 500;
-    font-size: 30cqi;
-    line-height: 0.95;
-    color: var(--bs-accent);
-    text-shadow: 0 0 10cqi var(--bs-bg), 0 0 5cqi var(--bs-bg);
+    font-size: 15cqi;
+    line-height: 1;
+    color: var(--bs-text);
+    font-variant-numeric: tabular-nums;
   }
 
   .brute-stores__stat > .brute-stores__number-label {
-    position: relative;
     margin: 2cqi 0 0;
     font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
     font-weight: 500;
-    font-size: max(0.875rem, 4.2cqi);
+    font-size: max(0.75rem, 3.4cqi);
     line-height: 1.2;
-    text-transform: uppercase;
-    color: var(--bs-text);
-    text-shadow: 0 0 4cqi var(--bs-bg);
-  }
-
-  .brute-stores__content > .brute-stores__footer {
-    margin: 5cqi 0 0;
-    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
-    font-weight: 600;
-    font-size: max(0.75rem, 3.3cqi);
-    line-height: 1.3;
-    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--bs-text);
   }
@@ -219,25 +203,148 @@
   }
 {% endstylesheet %}
 
+{% javascript %}
+  (function () {
+    function animate(el) {
+      var text = el.textContent.trim();
+      var parts = text.split(/(\d+)/);
+      var targets = parts.map(function (part) {
+        return /^\d+$/.test(part) ? parseInt(part, 10) : null;
+      });
+      var duration = 1400;
+      var start = null;
+      el.setAttribute('aria-label', text);
+      function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = parts
+          .map(function (part, i) {
+            return targets[i] === null ? part : String(Math.round(targets[i] * eased));
+          })
+          .join('');
+        if (t < 1) requestAnimationFrame(frame);
+        else el.textContent = text;
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function init(group) {
+      if (group.dataset.bruteCountReady) return;
+      group.dataset.bruteCountReady = '1';
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            group.querySelectorAll('[data-brute-count]').forEach(animate);
+          });
+        },
+        { rootMargin: '0px 0px -25% 0px', threshold: 0.6 }
+      );
+      observer.observe(group);
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-brute-count-group]').forEach(init);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+    else initAll();
+    document.addEventListener('shopify:section:load', initAll);
+  })();
+{% endjavascript %}
+
 {% schema %}
 {
   "name": "brut(e) stores banner",
   "tag": "div",
   "class": "brute-stores-section",
   "settings": [
-    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
-    { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Автомобил с логото на brut(e) на бензиностанция OMV" },
-    { "type": "checkbox", "id": "show_logo", "label": "Show brut(e) logo on the photo", "default": true },
-    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "Открий продуктите ни" },
-    { "type": "text", "id": "heading_line_2", "label": "Heading line 2 (accent colour)", "default": "в бензиностанции OMV" },
-    { "type": "text", "id": "number", "label": "Big number", "default": "93" },
-    { "type": "text", "id": "number_label", "label": "Text under the number", "default": "обекта в цялата страна" },
-    { "type": "text", "id": "footer_text", "label": "Closing line", "default": "24/7, 365 дни в годината" },
-    { "type": "color", "id": "background_color", "label": "Background", "default": "#000000" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
-    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#3CC868" }
+    {
+      "type": "checkbox",
+      "id": "mobile_only",
+      "label": "Show on mobile only",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Автомобил с логото на brut(e) на бензиностанция OMV"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show brut(e) logo on the photo",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading line 1",
+      "default": "Открий продуктите ни"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading line 2 (accent colour)",
+      "default": "в бензиностанции OMV"
+    },
+    {
+      "type": "text",
+      "id": "stat1_number",
+      "label": "Number 1",
+      "default": "93"
+    },
+    {
+      "type": "text",
+      "id": "stat1_label",
+      "label": "Text under number 1",
+      "default": "обекта в цялата страна"
+    },
+    {
+      "type": "text",
+      "id": "stat2_number",
+      "label": "Number 2",
+      "default": "24/7"
+    },
+    {
+      "type": "text",
+      "id": "stat2_label",
+      "label": "Text under number 2",
+      "default": "365 дни в годината"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#3CC868"
+    }
   ],
-  "presets": [{ "name": "brut(e) stores banner" }]
+  "presets": [
+    {
+      "name": "brut(e) stores banner"
+    }
+  ]
 }
 {% endschema %}
