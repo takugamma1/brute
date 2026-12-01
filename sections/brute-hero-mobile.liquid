@@ -102,6 +102,10 @@
       {%- endif -%}
     </div>
 
+    {%- if has_desktop -%}
+      <img class="brute-hero__logo-desktop" src="{{ 'brute-logo-white.png' | asset_url }}" alt="brut(e)" width="804" height="335">
+    {%- endif -%}
+
     <div class="brute-hero__content">
       {%- if section.settings.show_rating -%}
         <div class="brute-hero__rating">
@@ -192,6 +196,10 @@
     position: relative;
     aspect-ratio: 1116 / 1200;
     overflow: hidden;
+  }
+
+  .brute-hero__logo-desktop {
+    display: none;
   }
 
   .brute-hero__media picture {
@@ -447,6 +455,17 @@
       height: auto;
       background: linear-gradient(to right, var(--bh-bg) 0%, var(--bh-bg) 18%, transparent 62%);
       opacity: 0.92;
+    }
+
+    .brute-hero--has-desktop .brute-hero__logo-desktop {
+      display: block;
+      position: absolute;
+      top: 32px;
+      left: 50%;
+      width: clamp(130px, 11vw, 190px);
+      height: auto;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 2px 14px rgb(0 0 0 / 0.45));
     }
 
     .brute-hero--has-desktop .brute-hero__content {
