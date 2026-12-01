@@ -53,7 +53,7 @@
 
       {%- capture offer_button -%}
       {%- if block.settings.price != blank or block.settings.button_label != blank -%}
-          <a class="brute-offers__button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+          <a class="brute-offers__button" {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% else %}role="link" aria-disabled="true"{% endif %}>
             {%- if block.settings.button_label != blank -%}
               <span>{{ block.settings.button_label | escape }}</span>
             {%- endif -%}
