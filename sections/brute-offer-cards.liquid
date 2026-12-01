@@ -336,15 +336,34 @@
 
     /* Desktop: cards side by side, text top left over a dark left edge */
     .brute-offers {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
       gap: 16px;
       padding-bottom: max(var(--bo-pad-bottom), 40px);
     }
 
+    /* The first card is a tall, slim portrait; the second fills the rest at the same height */
     .brute-offers__card {
       max-width: none;
-      aspect-ratio: 4 / 3 !important;
+      aspect-ratio: auto !important;
+      height: 100%;
       padding: 40px;
+    }
+
+    .brute-offers__card:first-child {
+      aspect-ratio: 5 / 6 !important;
+      height: auto;
+    }
+
+    .brute-offers__card:first-child .brute-offers__image {
+      object-position: 50% 92%;
+    }
+
+    .brute-offers__card:first-child::after {
+      background: linear-gradient(to bottom, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.55) 24%, transparent 44%) !important;
+    }
+
+    .brute-offers__card:first-child .brute-offers__content {
+      max-width: 90%;
     }
 
     .brute-offers__image {
