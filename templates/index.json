@@ -47,11 +47,11 @@
         "link": "shopify://collections/all",
         "ratio": "1 / 1",
         "radius": 20,
-        "padding_top": 16,
+        "padding_top": 24,
         "padding_bottom": 24,
         "background_color": "#ffffff",
         "text_color": "#ffffff",
-        "badge_color": "#232427"
+        "heading_color": "#000000"
       }
     },
     "product_list_fa6P9H": {
