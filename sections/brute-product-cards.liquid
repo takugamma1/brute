@@ -363,8 +363,51 @@
       display: none;
     }
 
+    /* Desktop: title on the left, cards side by side across the page */
+    .brute-cards {
+      padding-top: max(var(--bp-pad-top), 32px);
+      padding-bottom: max(var(--bp-pad-bottom), 40px);
+    }
+
+    .brute-cards > .brute-cards__heading {
+      margin: 0 16px 18px;
+      text-align: left;
+      font-size: clamp(2rem, 3.2vw, 3.25rem);
+    }
+
     .brute-cards__track {
-      justify-content: safe center;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 10px;
+      overflow: visible;
+    }
+
+    .brute-cards__card {
+      flex: none;
+      max-width: none;
+      padding: 28px;
+    }
+
+    .brute-cards__content > .brute-cards__title {
+      font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    }
+
+    .brute-cards__content > .brute-cards__subtitle {
+      margin-top: 6px;
+      font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
+    }
+
+    .brute-cards__button {
+      margin-top: 20px;
+      min-height: 52px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: clamp(0.875rem, 1.05vw, 1rem);
+    }
+
+    .brute-cards__dots {
+      display: none;
     }
   }
 
