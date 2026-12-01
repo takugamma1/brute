@@ -333,6 +333,65 @@
     .brute-offers--mobile-only {
       display: none;
     }
+
+    /* Desktop: cards side by side, text top left over a dark left edge */
+    .brute-offers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: max(var(--bo-pad-bottom), 40px);
+    }
+
+    .brute-offers__card {
+      max-width: none;
+      aspect-ratio: 4 / 3 !important;
+      padding: 40px;
+    }
+
+    .brute-offers__image {
+      object-position: 50% 72%;
+    }
+
+    .brute-offers__card::after {
+      background:
+        linear-gradient(
+          100deg,
+          rgb(5 15 14 / 0.9) 0%,
+          rgb(5 15 14 / 0.8) 22%,
+          rgb(5 15 14 / 0.55) 40%,
+          rgb(5 15 14 / 0.22) 58%,
+          rgb(5 15 14 / 0.05) 76%,
+          transparent 100%
+        ) !important;
+    }
+
+    .brute-offers__content {
+      max-width: 52%;
+    }
+
+    .brute-offers__logo {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+
+    .brute-offers__content > .brute-offers__title {
+      font-size: clamp(2rem, 3vw, 3rem);
+    }
+
+    .brute-offers__content > .brute-offers__text {
+      margin-top: 10px;
+      font-size: clamp(1rem, 1.3vw, 1.25rem);
+    }
+
+    .brute-offers__button {
+      min-height: 54px;
+      padding: 8px 26px;
+      border-radius: 12px;
+      font-size: clamp(0.875rem, 1.05vw, 1rem);
+    }
+
+    .brute-offers__card--button-top .brute-offers__button {
+      margin-top: 24px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

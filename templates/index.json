@@ -165,7 +165,7 @@
         "offer_4for5"
       ],
       "settings": {
-        "mobile_only": true,
+        "mobile_only": false,
         "ratio": "1 / 1",
         "radius": 20,
         "padding_top": 8,
