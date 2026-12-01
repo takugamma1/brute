@@ -11,11 +11,11 @@
 -%}
 
 {%- liquid
-  assign preload_fonts = false
-  if section.index <= 2
-    assign preload_fonts = true
+  assign preload_fonts = true
+  if section.index > 2
+    assign preload_fonts = false
   endif
-  render 'brute-fonts', preload: preload_fonts
+  render 'brute-fonts', preload: preload_fonts, mobile_only: section.settings.mobile_only
 -%}
 
 {%- if section.settings.color_browser_bar -%}
@@ -47,22 +47,44 @@
 <section
   id="{{ uid }}"
   class="brute-hero{% if section.settings.mobile_only %} brute-hero--mobile-only{% endif %}"
+  {% if request.locale.primary and request.locale.iso_code != 'bg' %}lang="bg"{% endif %}
 >
   <div class="brute-hero__inner">
     <div class="brute-hero__media">
       {%- if image != blank -%}
         {%- assign alt = section.settings.image_alt | default: image.alt | escape -%}
+        {%- liquid
+          assign hero_fetchpriority = 'auto'
+          if section.index == 1
+            assign hero_fetchpriority = 'high'
+          endif
+          assign hero_loading = 'eager'
+          if section.index > 3
+            assign hero_loading = 'lazy'
+          endif
+          assign hero_sizes = '(min-width: 750px) 560px, 100vw'
+          if section.settings.mobile_only
+            assign hero_sizes = '100vw'
+          endif
+        -%}
+        {%- if section.settings.mobile_only -%}
+          <picture>
+            <source media="(min-width: 750px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        {%- endif -%}
         {{
           image
           | image_url: width: 1200
           | image_tag:
             widths: '390, 585, 780, 1000, 1200',
-            sizes: '(min-width: 750px) 560px, 100vw',
-            loading: 'eager',
-            fetchpriority: 'high',
+            sizes: hero_sizes,
+            loading: hero_loading,
+            fetchpriority: hero_fetchpriority,
             alt: alt,
             class: 'brute-hero__image'
         }}
+        {%- if section.settings.mobile_only -%}
+          </picture>
+        {%- endif -%}
       {%- else -%}
         {{ 'image' | placeholder_svg_tag: 'brute-hero__image brute-hero__placeholder' }}
       {%- endif -%}
@@ -137,7 +159,7 @@
   }
 
   /* Green haze behind the button and USPs, like the original artwork */
-  .brute-hero::after {
+  .brute-hero__inner::after {
     content: '';
     position: absolute;
     inset: auto -20% -18% -20%;
@@ -158,6 +180,10 @@
     position: relative;
     aspect-ratio: 1116 / 1200;
     overflow: hidden;
+  }
+
+  .brute-hero__media picture {
+    display: contents;
   }
 
   .brute-hero__image {
@@ -191,7 +217,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    font-family: 'brute Montserrat', 'Montserrat', Arial, sans-serif;
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
     font-weight: 500;
     font-feature-settings: 'locl' 0;
   }
@@ -229,9 +255,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: 'brute Oswald', 'Oswald', 'Arial Narrow', sans-serif;
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
     font-weight: 500;
-    font-size: 6.85cqi;
+    font-size: max(1.5rem, 6.85cqi);
     line-height: 1.12;
     letter-spacing: -0.005em;
     text-transform: uppercase;
@@ -251,6 +277,15 @@
     line-height: 1.35;
     color: var(--bh-text);
     text-wrap: pretty;
+  }
+
+  /* Horizon zeroes the top margin of a first-child heading/paragraph; keep ours when stars are off */
+  .brute-hero__content > .brute-hero__heading {
+    margin-block-start: 6cqi;
+  }
+
+  .brute-hero__content > .brute-hero__text {
+    margin-block-start: 4.4cqi;
   }
 
   .brute-hero__button {
@@ -292,9 +327,9 @@
   }
 
   .brute-hero__button-label {
-    font-family: 'brute Oswald', 'Oswald', 'Arial Narrow', sans-serif;
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
     font-weight: 500;
-    font-size: max(12px, 3.75cqi);
+    font-size: max(0.75rem, 3.75cqi);
     line-height: 1.1;
     letter-spacing: 0;
     text-wrap: balance;
@@ -417,7 +452,7 @@
       "type": "text",
       "id": "image_alt",
       "label": "Image alt text",
-      "default": "brut(e) Arab Happiness air freshener on a black car in a detailing studio"
+      "default": "Ароматизатор brut(e) Arab Happiness на черна кола в студио за детайлинг"
     },
     {
       "type": "header",

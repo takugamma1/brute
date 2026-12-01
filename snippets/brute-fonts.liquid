@@ -4,8 +4,11 @@
   Usage: {% render 'brute-fonts', preload: true %}
 {%- endcomment -%}
 {%- if preload -%}
-  <link rel="preload" href="{{ 'brute-oswald-cyrillic.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ 'brute-montserrat-cyrillic.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {%- capture bf_media -%}{% if mobile_only %} media="(max-width: 749px)"{% endif %}{%- endcapture -%}
+  <link rel="preload" href="{{ 'brute-oswald-cyrillic.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin{{ bf_media }}>
+  <link rel="preload" href="{{ 'brute-oswald-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin{{ bf_media }}>
+  <link rel="preload" href="{{ 'brute-montserrat-cyrillic.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin{{ bf_media }}>
+  <link rel="preload" href="{{ 'brute-montserrat-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin{{ bf_media }}>
 {%- endif -%}
 <style>
   @font-face {
@@ -39,5 +42,15 @@
     font-display: swap;
     src: url({{ 'brute-montserrat-latin.woff2' | asset_url }}) format('woff2');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'brute Oswald fallback';
+    src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Roboto'), local('Roboto-Regular');
+    size-adjust: 79%;
+  }
+  @font-face {
+    font-family: 'brute Montserrat fallback';
+    src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Roboto'), local('Roboto-Regular');
+    size-adjust: 114%;
   }
 </style>
