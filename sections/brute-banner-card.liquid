@@ -1,0 +1,221 @@
+{%- comment -%}
+  brut(e) rounded banner card.
+  A photo card inset from the screen edges, with badges on the left
+  (text badge + "made in Bulgaria" flag badge) and a centred headline.
+{%- endcomment -%}
+
+{%- liquid
+  assign image = section.settings.image
+  assign uid = 'brute-card-' | append: section.id
+  render 'brute-fonts', preload: false
+-%}
+
+<style>
+  #{{ uid }} {
+    --bc-bg: {{ section.settings.background_color }};
+    --bc-text: {{ section.settings.text_color }};
+    --bc-badge-bg: {{ section.settings.badge_color | color_modify: 'alpha', 0.86 }};
+    --bc-radius: {{ section.settings.radius }}px;
+    --bc-ratio: {{ section.settings.ratio }};
+    --bc-pad-top: {{ section.settings.padding_top }}px;
+    --bc-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+</style>
+
+<div id="{{ uid }}" class="brute-card{% if section.settings.mobile_only %} brute-card--mobile-only{% endif %}">
+  {%- if section.settings.link != blank -%}
+    <a class="brute-card__frame" href="{{ section.settings.link }}">
+  {%- else -%}
+    <div class="brute-card__frame">
+  {%- endif -%}
+    {%- if image != blank -%}
+      {%- assign alt = section.settings.image_alt | default: image.alt | escape -%}
+      {{
+        image
+        | image_url: width: 1400
+        | image_tag:
+          widths: '360, 540, 720, 1080, 1400',
+          sizes: '(min-width: 750px) 560px, calc(100vw - 32px)',
+          loading: 'lazy',
+          alt: alt,
+          class: 'brute-card__image'
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'brute-card__image brute-card__placeholder' }}
+    {%- endif -%}
+
+    <div class="brute-card__badges">
+      {%- if section.settings.badge_text != blank -%}
+        <span class="brute-card__badge">{{ section.settings.badge_text | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.flag_text != blank -%}
+        <span class="brute-card__badge brute-card__badge--flag">
+          <svg class="brute-card__flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+            <clipPath id="{{ uid }}-flag"><rect width="30" height="20" rx="3"/></clipPath>
+            <g clip-path="url(#{{ uid }}-flag)">
+              <rect width="30" height="6.67" fill="#fff"/>
+              <rect y="6.67" width="30" height="6.67" fill="#00966E"/>
+              <rect y="13.33" width="30" height="6.67" fill="#D62612"/>
+            </g>
+          </svg>
+          {{ section.settings.flag_text | escape }}
+        </span>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="brute-card__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+  {%- if section.settings.link != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .brute-card {
+    background-color: var(--bc-bg);
+    padding: var(--bc-pad-top) 16px var(--bc-pad-bottom);
+  }
+
+  .brute-card__frame {
+    position: relative;
+    display: block;
+    margin-inline: auto;
+    max-width: 560px;
+    aspect-ratio: var(--bc-ratio);
+    border-radius: var(--bc-radius);
+    overflow: hidden;
+    container-type: inline-size;
+    color: var(--bc-text);
+    text-decoration: none;
+    background: #111614;
+    isolation: isolate;
+  }
+
+  .brute-card__frame:focus-visible {
+    outline: 2px solid var(--bc-text);
+    outline-offset: 3px;
+  }
+
+  .brute-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  .brute-card__placeholder {
+    fill: #2b3633;
+  }
+
+  /* Darken the bottom so the headline stays readable */
+  .brute-card__frame::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.78) 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .brute-card__badges {
+    position: absolute;
+    top: 4.5cqi;
+    left: 4.5cqi;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2cqi;
+  }
+
+  .brute-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2cqi;
+    padding: 1.7cqi 2.8cqi;
+    border-radius: max(6px, 1.8cqi);
+    background-color: var(--bc-badge-bg);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-family: 'brute Montserrat', 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    font-size: max(11px, 3.2cqi);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    font-feature-settings: 'locl' 0;
+    color: var(--bc-text);
+  }
+
+  .brute-card__flag {
+    flex: none;
+    width: 5.6cqi;
+    min-width: 20px;
+    height: auto;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  }
+
+  .brute-card__heading {
+    position: absolute;
+    left: 4cqi;
+    right: 4cqi;
+    bottom: 6cqi;
+    margin: 0;
+    text-align: center;
+    font-family: 'brute Oswald', 'Oswald', 'Arial Narrow', sans-serif;
+    font-weight: 500;
+    font-size: 12.5cqi;
+    line-height: 1.05;
+    text-transform: uppercase;
+    font-feature-settings: 'locl' 0;
+    color: var(--bc-text);
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+    text-wrap: balance;
+  }
+
+  @media screen and (min-width: 750px) {
+    .brute-card--mobile-only {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "brut(e) banner card",
+  "tag": "div",
+  "class": "brute-card-section",
+  "settings": [
+    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Elixir, Opium и Karma – спрей-ароматизатори brut(e) в кола" },
+    { "type": "text", "id": "heading", "label": "Heading (centred)", "default": "Най-продавани" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Спрей-ароматизатори" },
+    { "type": "text", "id": "flag_text", "label": "Flag badge text", "default": "Произведени в България" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Card shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait 4:5" },
+        { "value": "4 / 3", "label": "Landscape 4:3" }
+      ],
+      "default": "1 / 1"
+    },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#050F0E" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "badge_color", "label": "Badge background", "default": "#232427" }
+  ],
+  "presets": [{ "name": "brut(e) banner card" }]
+}
+{% endschema %}

@@ -31,7 +31,27 @@
         "background_color": "#050f0e",
         "text_color": "#ffffff",
         "accent_color": "#3cc868",
-        "button_text_color": "#07140c"
+        "button_text_color": "#07140c",
+        "color_browser_bar": true
+      }
+    },
+    "brute_best_sellers_card": {
+      "type": "brute-banner-card",
+      "settings": {
+        "mobile_only": true,
+        "image": "shopify://shop_images/brute-best-sellers-door.jpg",
+        "image_alt": "Elixir, Opium и Karma – спрей-ароматизатори brut(e) в кола",
+        "heading": "Най-продавани",
+        "badge_text": "Спрей-ароматизатори",
+        "flag_text": "Произведени в България",
+        "link": "shopify://collections/all",
+        "ratio": "1 / 1",
+        "radius": 20,
+        "padding_top": 8,
+        "padding_bottom": 24,
+        "background_color": "#050f0e",
+        "text_color": "#ffffff",
+        "badge_color": "#232427"
       }
     },
     "product_list_fa6P9H": {
@@ -237,6 +257,7 @@
   },
   "order": [
     "brute_hero_mobile",
+    "brute_best_sellers_card",
     "product_list_fa6P9H"
   ]
 }
