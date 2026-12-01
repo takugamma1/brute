@@ -116,6 +116,56 @@
         "accent_color": "#3cc868"
       }
     },
+    "brute_offer_cards": {
+      "type": "brute-offer-cards",
+      "blocks": {
+        "offer_propack": {
+          "type": "offer",
+          "settings": {
+            "image": "shopify://shop_images/brute-card-green-pro-pack.jpg",
+            "focus": "bottom",
+            "overlay": "top",
+            "label": "PRO Bundle",
+            "title": "Green PRO PACK",
+            "text": "",
+            "list": "Ароматизатор - Euphoria | €14,00\n66 Кърпи Brut(e) | €2,50 | €5,00\nСпрей за уста 96.7% Organic | €3,50 | €6,50",
+            "button_label": "Вземи за",
+            "price": "€20",
+            "compare_price": "€25,50",
+            "link": "shopify://collections/all"
+          }
+        },
+        "offer_4for5": {
+          "type": "offer",
+          "settings": {
+            "image": "shopify://shop_images/brute-offer-opium-pattern.jpg",
+            "focus": "center",
+            "overlay": "left",
+            "label": "Оферта 4=5",
+            "title": "Вземи 4, получи 5",
+            "text": "Пет ароматизатора на цената на четири.",
+            "list": "",
+            "button_label": "Само за",
+            "price": "€70",
+            "compare_price": "€87,50",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "offer_propack",
+        "offer_4for5"
+      ],
+      "settings": {
+        "mobile_only": true,
+        "ratio": "1 / 1",
+        "radius": 20,
+        "padding_top": 8,
+        "padding_bottom": 24,
+        "background_color": "#ffffff",
+        "accent_color": "#3cc868"
+      }
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -321,6 +371,7 @@
     "brute_hero_mobile",
     "brute_best_sellers_card",
     "brute_product_cards",
+    "brute_offer_cards",
     "product_list_fa6P9H"
   ]
 }
