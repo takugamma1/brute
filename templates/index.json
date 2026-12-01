@@ -11,10 +11,9 @@
   "sections": {
     "brute_hero_mobile": {
       "type": "brute-hero-mobile",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "mobile_only": true,
+        "color_browser_bar": true,
         "image": "shopify://shop_images/brute-hero-mobile-photo.jpg",
         "image_alt": "Ароматизатор brut(e) Arab Happiness на черна кола в студио за детайлинг",
         "show_rating": true,
@@ -22,7 +21,7 @@
         "heading_line_1": "Най-бруталната ни отстъпка",
         "heading_line_2": "до 20%",
         "heading_tag": "h1",
-        "text": "Не ти пука какво ще кажат другите. Но когато качиш приятели, гаджето или нашите – всеки път чуваш: „Колко хубаво мирише тук! Какво е това?“",
+        "text": "Не ти пука какво ще кажат другите, нали? Но когато качиш приятели, гаджето или вашите, би искал да чуваш всеки път: „Мале колко хубаво мирише тук! Какво е това?“",
         "button_label": "Разгледай най-бруталната ни оферта до сега",
         "button_sublabel": "",
         "button_link": "shopify://collections/all",
@@ -31,8 +30,7 @@
         "background_color": "#050f0e",
         "text_color": "#ffffff",
         "accent_color": "#3cc868",
-        "button_text_color": "#07140c",
-        "color_browser_bar": true
+        "button_text_color": "#07140c"
       }
     },
     "brute_best_sellers_card": {
@@ -122,41 +120,41 @@
         "offer_propack": {
           "type": "offer",
           "settings": {
+            "shape": "2 / 3",
             "image": "shopify://shop_images/brute-card-green-pro-pack.jpg",
             "focus": "center",
             "overlay": "top-only",
+            "show_logo": true,
             "label": "",
             "title": "PRO PACK",
+            "title_accent": true,
             "text": "Ароматизатор + 66 кърпи + спрей за уста",
             "list": "",
             "button_label": "Вземи за",
             "price": "€20",
             "compare_price": "€25,50",
             "link": "shopify://collections/all",
-            "shape": "2 / 3",
-            "title_accent": true,
-            "button_position": "top",
-            "show_logo": true
+            "button_position": "top"
           }
         },
         "offer_4for5": {
           "type": "offer",
           "settings": {
+            "shape": "inherit",
             "image": "shopify://shop_images/brute-offer-opium-pattern.jpg",
             "focus": "center",
             "overlay": "left",
+            "show_logo": true,
             "label": "Оферта 4=5",
             "title": "Вземи 4, получи 5",
+            "title_accent": false,
             "text": "Пет ароматизатора на цената на четири.",
             "list": "",
             "button_label": "Само за",
             "price": "€70",
             "compare_price": "€87,50",
             "link": "shopify://collections/all",
-            "shape": "inherit",
-            "title_accent": false,
-            "button_position": "bottom",
-            "show_logo": true
+            "button_position": "bottom"
           }
         }
       },
@@ -206,9 +204,11 @@
       ],
       "settings": {
         "mobile_only": true,
+        "logo": "shopify://shop_images/omv-logo-transparent.png",
         "logo_text": "OMV",
         "claim": "Проверен партньор",
         "show_stars": true,
+        "strip_full_width": true,
         "radius": 12,
         "padding_top": 0,
         "padding_bottom": 28,
@@ -216,9 +216,7 @@
         "text_color": "#ffffff",
         "strip_color": "#00234d",
         "strip_text_color": "#ffffff",
-        "accent_color": "#2fb457",
-        "logo": "shopify://shop_images/omv-logo-transparent.png",
-        "strip_full_width": true
+        "accent_color": "#2fb457"
       }
     },
     "product_list_fa6P9H": {
@@ -430,61 +428,13 @@
         "show_logo": false,
         "heading_line_1": "Открий продуктите ни",
         "heading_line_2": "в бензиностанции OMV",
-        "background_color": "#000000",
-        "text_color": "#ffffff",
-        "accent_color": "#3cc868",
         "stat1_number": "93",
         "stat1_label": "обекта в цялата страна",
         "stat2_number": "24/7",
-        "stat2_label": "365 дни в годината"
-      }
-    },
-    "brute_logo_marquee": {
-      "type": "brute-logo-marquee",
-      "blocks": {
-        "logo_brute": {
-          "type": "logo",
-          "settings": {
-            "use_brute_logo": true,
-            "name": "brut(e)"
-          }
-        },
-        "logo_iron": {
-          "type": "logo",
-          "settings": {
-            "use_brute_logo": false,
-            "name": "Iron Import"
-          }
-        },
-        "logo_carbox": {
-          "type": "logo",
-          "settings": {
-            "use_brute_logo": false,
-            "name": "Carbox"
-          }
-        },
-        "logo_autograph": {
-          "type": "logo",
-          "settings": {
-            "use_brute_logo": false,
-            "name": "Auto Graph Detailing"
-          }
-        }
-      },
-      "block_order": [
-        "logo_brute",
-        "logo_iron",
-        "logo_carbox",
-        "logo_autograph"
-      ],
-      "settings": {
-        "mobile_only": true,
-        "logo_height": 34,
-        "gap": 44,
-        "speed": 16,
-        "padding": 20,
+        "stat2_label": "365 дни в годината",
         "background_color": "#000000",
-        "text_color": "#ffffff"
+        "text_color": "#ffffff",
+        "accent_color": "#3cc868"
       }
     }
   },
@@ -495,7 +445,6 @@
     "brute_offer_cards",
     "brute_partner_videos",
     "product_list_fa6P9H",
-    "brute_logo_marquee",
     "brute_stores_banner"
   ]
 }
