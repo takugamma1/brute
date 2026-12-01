@@ -64,9 +64,6 @@
             <p class="brute-stores__number-label">{{ section.settings.stat1_label | escape }}</p>
           </div>
         {%- endif -%}
-        {%- if section.settings.stat1_number != blank and section.settings.stat2_number != blank -%}
-          <span class="brute-stores__divider" aria-hidden="true"></span>
-        {%- endif -%}
         {%- if section.settings.stat2_number != blank -%}
           <div class="brute-stores__stat">
             <p class="brute-stores__number" data-brute-count>{{ section.settings.stat2_number | escape }}</p>
@@ -169,13 +166,6 @@
     min-width: 0;
   }
 
-  .brute-stores__divider {
-    flex: none;
-    width: 1px;
-    background: var(--bs-text);
-    opacity: 0.3;
-  }
-
   .brute-stores__stat > .brute-stores__number {
     margin: 0;
     font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
@@ -242,7 +232,7 @@
             group.querySelectorAll('[data-brute-count]').forEach(animate);
           });
         },
-        { rootMargin: '0px 0px -25% 0px', threshold: 0.6 }
+        { threshold: 0.5 }
       );
       observer.observe(group);
     }
