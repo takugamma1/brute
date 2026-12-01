@@ -205,7 +205,7 @@
         "video_omv"
       ],
       "settings": {
-        "mobile_only": true,
+        "mobile_only": false,
         "logo": "shopify://shop_images/omv-logo-transparent.png",
         "logo_text": "OMV",
         "claim": "Верифициран партньор",
@@ -424,7 +424,7 @@
     "brute_stores_banner": {
       "type": "brute-stores-banner",
       "settings": {
-        "mobile_only": true,
+        "mobile_only": false,
         "image": "shopify://shop_images/brute-omv-closing-night.jpg",
         "image_alt": "Автомобил с логото на brut(e) на бензиностанция OMV",
         "show_logo": false,
@@ -485,7 +485,7 @@
         "logo_autograph"
       ],
       "settings": {
-        "mobile_only": true,
+        "mobile_only": false,
         "logo_height": 34,
         "gap": 44,
         "speed": 16,

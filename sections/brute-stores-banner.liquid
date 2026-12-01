@@ -190,6 +190,53 @@
     .brute-stores--mobile-only {
       display: none;
     }
+
+    /* Desktop: photo on the left, headline and stats on the right */
+    .brute-stores__inner {
+      max-width: none;
+      container-type: normal;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      min-height: clamp(460px, 42vw, 640px);
+    }
+
+    .brute-stores__media {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    .brute-stores__media::after {
+      background: linear-gradient(to right, transparent 55%, var(--bs-bg) 100%);
+    }
+
+    .brute-stores__logo {
+      top: 32px;
+      width: 150px;
+    }
+
+    .brute-stores__content {
+      margin-top: 0;
+      padding: 48px clamp(24px, 5vw, 90px);
+    }
+
+    .brute-stores__content > .brute-stores__heading {
+      font-size: clamp(2rem, 3.4vw, 3.5rem);
+    }
+
+    .brute-stores__stats {
+      margin-top: 40px;
+      gap: 48px;
+    }
+
+    .brute-stores__stat > .brute-stores__number {
+      font-size: clamp(4rem, 7vw, 7rem);
+    }
+
+    .brute-stores__stat > .brute-stores__number-label {
+      margin-top: 10px;
+      font-size: clamp(0.9375rem, 1.2vw, 1.25rem);
+    }
   }
 {% endstylesheet %}
 
