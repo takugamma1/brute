@@ -68,7 +68,9 @@
       {%- endcapture -%}
 
       <div class="brute-offers__content">
-        {%- if block.settings.label != blank -%}
+        {%- if block.settings.show_logo -%}
+          <img class="brute-offers__logo" src="{{ 'brute-logo-white.png' | asset_url }}" alt="brut(e)" width="804" height="335" loading="lazy">
+        {%- elsif block.settings.label != blank -%}
           <p class="brute-offers__label">{{ block.settings.label | escape }}</p>
         {%- endif -%}
         {%- if block.settings.title != blank -%}
@@ -213,6 +215,13 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #fff;
+  }
+
+  .brute-offers__logo {
+    display: block;
+    width: max(84px, 27cqi);
+    height: auto;
+    margin: 0 0 3.6cqi;
   }
 
   .brute-offers__content > .brute-offers__title {
@@ -490,6 +499,12 @@
             }
           ],
           "default": "top"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_logo",
+          "label": "Show brut(e) logo (instead of the label)",
+          "default": true
         },
         {
           "type": "text",

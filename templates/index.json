@@ -135,7 +135,8 @@
             "link": "shopify://collections/all",
             "shape": "2 / 3",
             "title_accent": true,
-            "button_position": "top"
+            "button_position": "top",
+            "show_logo": true
           }
         },
         "offer_4for5": {
@@ -154,7 +155,8 @@
             "link": "shopify://collections/all",
             "shape": "inherit",
             "title_accent": false,
-            "button_position": "bottom"
+            "button_position": "bottom",
+            "show_logo": true
           }
         }
       },
@@ -166,7 +168,7 @@
         "mobile_only": true,
         "ratio": "1 / 1",
         "radius": 20,
-        "padding_top": 4,
+        "padding_top": 8,
         "padding_bottom": 24,
         "background_color": "#ffffff",
         "accent_color": "#3cc868"
