@@ -66,6 +66,9 @@
 
     {%- if section.settings.badge_text != blank or section.settings.flag_text != blank -%}
       <div class="brute-card__caption">
+        {%- if has_desktop and section.settings.heading != blank -%}
+          <p class="brute-card__eyebrow"><span class="brute-card__eyebrow-dot" aria-hidden="true"></span>{{ section.settings.heading | escape }}</p>
+        {%- endif -%}
         {%- if section.settings.badge_text != blank -%}
           <h3 class="brute-card__title">{{ section.settings.badge_text | escape }}</h3>
         {%- endif -%}
@@ -172,6 +175,10 @@
     color: var(--bc-heading);
   }
 
+  .brute-card__eyebrow {
+    display: none;
+  }
+
   .brute-card__frame picture {
     display: contents;
   }
@@ -226,6 +233,41 @@
 
     .brute-card--has-desktop {
       padding-top: 40px;
+    }
+
+    /* On desktop the section title moves into the strip as an eyebrow */
+    .brute-card--has-desktop > .brute-card__heading {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .brute-card--has-desktop .brute-card__caption > .brute-card__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 5px 12px 5px 10px;
+      border: 1.5px solid currentColor;
+      border-radius: 8px;
+      font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.8125rem, 1vw, 1rem);
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--bc-text);
+      text-shadow: none;
+    }
+
+    .brute-card__eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3cc868;
     }
 
     .brute-card--has-desktop > .brute-card__heading {
