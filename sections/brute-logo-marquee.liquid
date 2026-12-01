@@ -112,10 +112,20 @@
 
     /* Desktop: larger logos with more room */
     .brute-marquee {
-      --bm-height: 52px;
-      --bm-gap: 90px;
-      --bm-duration: 26s;
       padding-block: 30px;
+    }
+
+    .brute-marquee__track {
+      animation-duration: 26s;
+    }
+
+    .brute-marquee__list {
+      gap: 90px;
+      padding: 0 45px;
+    }
+
+    .brute-marquee__logo {
+      height: calc(52px * var(--bm-scale, 1));
     }
   }
 
