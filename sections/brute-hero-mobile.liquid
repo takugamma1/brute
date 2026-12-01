@@ -38,7 +38,7 @@
     --bh-muted: {{ section.settings.text_color | color_modify: 'alpha', 0.86 }};
     --bh-accent: {{ section.settings.accent_color }};
     --bh-accent-glow: {{ section.settings.accent_color | color_modify: 'alpha', 0.5 }};
-    --bh-accent-haze: {{ section.settings.accent_color | color_modify: 'alpha', 0.22 }};
+    --bh-accent-haze: {{ section.settings.accent_color | color_modify: 'alpha', 0.16 }};
     --bh-button-text: {{ section.settings.button_text_color }};
     --bh-icon: {% if section.settings.icon_color == 'accent' %}var(--bh-accent){% else %}var(--bh-text){% endif %};
   }
@@ -162,9 +162,9 @@
   .brute-hero__inner::after {
     content: '';
     position: absolute;
-    inset: auto -20% -18% -20%;
-    height: 46%;
-    background: radial-gradient(closest-side, var(--bh-accent-haze), transparent);
+    inset: auto 0 0 0;
+    height: 42%;
+    background: linear-gradient(to bottom, transparent 0%, var(--bh-accent-haze) 100%);
     pointer-events: none;
     z-index: -1;
   }
@@ -303,18 +303,12 @@
     color: var(--bh-button-text);
     text-decoration: none;
     text-transform: uppercase;
-    box-shadow:
-      0 0 0 1px var(--bh-accent),
-      0 0 7cqi var(--bh-accent-glow);
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    transition: transform 0.15s ease, filter 0.2s ease;
     -webkit-tap-highlight-color: transparent;
   }
 
   .brute-hero__button:hover {
     filter: brightness(1.06);
-    box-shadow:
-      0 0 0 1px var(--bh-accent),
-      0 0 9cqi var(--bh-accent-glow);
   }
 
   .brute-hero__button:active {
