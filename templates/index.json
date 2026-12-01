@@ -420,6 +420,23 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "brute_stores_banner": {
+      "type": "brute-stores-banner",
+      "settings": {
+        "mobile_only": true,
+        "image": "shopify://shop_images/brute-omv-closing-photo.jpg",
+        "image_alt": "Автомобил с логото на brut(e) на бензиностанция OMV",
+        "show_logo": false,
+        "heading_line_1": "Открий продуктите ни",
+        "heading_line_2": "в бензиностанции OMV",
+        "number": "93",
+        "number_label": "обекта в цялата страна",
+        "footer_text": "24/7, 365 дни в годината",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "accent_color": "#3cc868"
+      }
     }
   },
   "order": [
@@ -428,6 +445,7 @@
     "brute_product_cards",
     "brute_offer_cards",
     "brute_partner_videos",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "brute_stores_banner"
   ]
 }
