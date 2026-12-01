@@ -29,7 +29,7 @@
   data-brute-videos
   {% if request.locale.primary and request.locale.iso_code != 'bg' %}lang="bg"{% endif %}
 >
-  <div class="brute-videos__strip">
+  <div class="brute-videos__strip{% if section.settings.strip_full_width %} brute-videos__strip--full{% endif %}">
     {%- if section.settings.logo != blank -%}
       {%- assign logo_alt = section.settings.logo_text | escape -%}
       {{
@@ -122,11 +122,18 @@
     color: var(--bv-strip-text);
   }
 
+  .brute-videos__strip--full {
+    max-width: none;
+    margin: 0 -16px 16px;
+    padding: 12px 16px;
+    border-radius: 0;
+  }
+
   .brute-videos__logo {
     flex: none;
     width: auto;
-    height: 30px;
-    max-width: 110px;
+    height: 36px;
+    max-width: 130px;
     object-fit: contain;
   }
 
@@ -360,33 +367,151 @@
   "class": "brute-videos-section",
   "max_blocks": 6,
   "settings": [
-    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
-    { "type": "header", "content": "Partner strip" },
-    { "type": "image_picker", "id": "logo", "label": "Partner logo", "info": "Upload the partner's official logo. Until then the text below is shown." },
-    { "type": "text", "id": "logo_text", "label": "Partner name", "default": "OMV" },
-    { "type": "text", "id": "claim", "label": "Text", "default": "Проверен партньор" },
-    { "type": "checkbox", "id": "show_stars", "label": "Show 5 stars", "default": true },
-    { "type": "header", "content": "Style" },
-    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 12 },
-    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
-    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 28 },
-    { "type": "color", "id": "background_color", "label": "Section background", "default": "#0B0F0E" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
-    { "type": "color", "id": "strip_color", "label": "Strip background", "default": "#FFFFFF" },
-    { "type": "color", "id": "strip_text_color", "label": "Strip text and partner name", "default": "#0A2A5E" },
-    { "type": "color", "id": "accent_color", "label": "Play button and stars", "default": "#2FB457" }
+    {
+      "type": "checkbox",
+      "id": "mobile_only",
+      "label": "Show on mobile only",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Partner strip"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Partner logo",
+      "info": "Upload the partner's official logo. Until then the text below is shown."
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Partner name",
+      "default": "OMV"
+    },
+    {
+      "type": "text",
+      "id": "claim",
+      "label": "Text",
+      "default": "Проверен партньор"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stars",
+      "label": "Show 5 stars",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "strip_full_width",
+      "label": "Strip spans the full screen width",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "strip_color",
+      "label": "Strip background",
+      "default": "#00234D"
+    },
+    {
+      "type": "color",
+      "id": "strip_text_color",
+      "label": "Strip text and partner name",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Play button and stars",
+      "default": "#2FB457"
+    }
   ],
   "blocks": [
     {
       "type": "video",
       "name": "Video",
       "settings": [
-        { "type": "video", "id": "video", "label": "Video" },
-        { "type": "image_picker", "id": "poster", "label": "Cover image", "info": "Optional. The video's own preview is used when empty." },
-        { "type": "text", "id": "label", "label": "Accessible label", "default": "Пусни видеото" }
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Cover image",
+          "info": "Optional. The video's own preview is used when empty."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Accessible label",
+          "default": "Пусни видеото"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "brut(e) partner videos", "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }] }]
+  "presets": [
+    {
+      "name": "brut(e) partner videos",
+      "blocks": [
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

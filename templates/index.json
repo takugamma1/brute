@@ -210,13 +210,15 @@
         "claim": "Проверен партньор",
         "show_stars": true,
         "radius": 12,
-        "padding_top": 24,
+        "padding_top": 0,
         "padding_bottom": 28,
-        "background_color": "#0b0f0e",
+        "background_color": "#ffffff",
         "text_color": "#ffffff",
-        "strip_color": "#ffffff",
-        "strip_text_color": "#0a2a5e",
-        "accent_color": "#2fb457"
+        "strip_color": "#00234d",
+        "strip_text_color": "#ffffff",
+        "accent_color": "#2fb457",
+        "logo": "shopify://shop_images/omv-logo-navy.png",
+        "strip_full_width": true
       }
     },
     "product_list_fa6P9H": {
