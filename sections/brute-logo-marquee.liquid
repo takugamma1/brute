@@ -1,0 +1,149 @@
+{%- comment -%}
+  brut(e) logo marquee.
+  A continuously scrolling row of partner logos. Each logo is an image,
+  the built-in brut(e) logo, or a text name when no image is set.
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = 'brute-marquee-' | append: section.id
+  render 'brute-fonts', preload: false
+-%}
+
+<style>
+  #{{ uid }} {
+    --bm-bg: {{ section.settings.background_color }};
+    --bm-text: {{ section.settings.text_color }};
+    --bm-height: {{ section.settings.logo_height }}px;
+    --bm-gap: {{ section.settings.gap }}px;
+    --bm-duration: {{ section.settings.speed }}s;
+    --bm-pad: {{ section.settings.padding }}px;
+  }
+</style>
+
+{%- capture marquee_items -%}
+  {%- for block in section.blocks -%}
+    <li class="brute-marquee__item">
+      {%- if block.settings.use_brute_logo -%}
+        <img class="brute-marquee__logo" src="{{ 'brute-logo-white.png' | asset_url }}" alt="brut(e)" width="804" height="335" loading="lazy">
+      {%- elsif block.settings.image != blank -%}
+        {%- assign logo_alt = block.settings.name | escape -%}
+        {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', alt: logo_alt, class: 'brute-marquee__logo' }}
+      {%- else -%}
+        <span class="brute-marquee__name">{{ block.settings.name | escape }}</span>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div
+  id="{{ uid }}"
+  class="brute-marquee{% if section.settings.mobile_only %} brute-marquee--mobile-only{% endif %}"
+>
+  <div class="brute-marquee__track">
+    <ul class="brute-marquee__list" role="list">{{ marquee_items }}</ul>
+    {%- for i in (1..3) -%}
+      <ul class="brute-marquee__list" role="list" aria-hidden="true">{{ marquee_items }}</ul>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .brute-marquee {
+    background-color: var(--bm-bg);
+    color: var(--bm-text);
+    padding-block: var(--bm-pad);
+    overflow: hidden;
+  }
+
+  .brute-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: brute-marquee-scroll var(--bm-duration) linear infinite;
+  }
+
+  .brute-marquee__list {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--bm-gap);
+    margin: 0;
+    padding: 0 calc(var(--bm-gap) / 2);
+    list-style: none;
+  }
+
+  .brute-marquee__item {
+    flex: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .brute-marquee__logo {
+    display: block;
+    width: auto;
+    height: var(--bm-height);
+    max-width: none;
+    object-fit: contain;
+  }
+
+  .brute-marquee__name {
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
+    font-weight: 500;
+    font-size: calc(var(--bm-height) * 0.62);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Four identical lists: moving by one list width loops seamlessly */
+  @keyframes brute-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-25%);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .brute-marquee--mobile-only {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brute-marquee__track {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "brut(e) logo marquee",
+  "tag": "div",
+  "class": "brute-marquee-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 60, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "gap", "label": "Space between logos", "min": 16, "max": 80, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 6, "max": 40, "step": 2, "unit": "s", "default": 16 },
+    { "type": "range", "id": "padding", "label": "Space above and below", "min": 8, "max": 48, "step": 2, "unit": "px", "default": 20 },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#000000" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "checkbox", "id": "use_brute_logo", "label": "Use the brut(e) logo", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Logo image", "info": "White or light logo on a transparent background works best." },
+        { "type": "text", "id": "name", "label": "Name", "info": "Shown as text until a logo image is set.", "default": "Partner" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "brut(e) logo marquee", "blocks": [{ "type": "logo" }, { "type": "logo" }, { "type": "logo" }] }]
+}
+{% endschema %}
