@@ -436,7 +436,8 @@
         "stat2_label": "365 дни в годината",
         "background_color": "#000000",
         "text_color": "#ffffff",
-        "accent_color": "#3cc868"
+        "accent_color": "#3cc868",
+        "image_desktop": "shopify://shop_images/brute-omv-closing-desktop.jpg"
       }
     },
     "brute_logo_marquee": {

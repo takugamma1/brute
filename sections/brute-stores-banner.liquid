@@ -7,6 +7,7 @@
 {%- liquid
   assign uid = 'brute-stores-' | append: section.id
   assign image = section.settings.image
+  assign image_desktop = section.settings.image_desktop
   render 'brute-fonts', preload: false
 -%}
 
@@ -27,6 +28,14 @@
     <div class="brute-stores__media">
       {%- if image != blank -%}
         {%- assign image_alt = section.settings.image_alt | default: image.alt | escape -%}
+        {%- if image_desktop != blank -%}
+          <picture>
+            <source
+              media="(min-width: 750px)"
+              srcset="{{ image_desktop | image_url: width: 1400 }} 1400w, {{ image_desktop | image_url: width: 2000 }} 2000w, {{ image_desktop | image_url: width: 3000 }} 3000w"
+              sizes="100vw"
+            >
+        {%- endif -%}
         {{
           image
           | image_url: width: 1100
@@ -37,6 +46,9 @@
             alt: image_alt,
             class: 'brute-stores__image'
         }}
+        {%- if image_desktop != blank -%}
+          </picture>
+        {%- endif -%}
       {%- else -%}
         {{ 'image' | placeholder_svg_tag: 'brute-stores__image brute-stores__placeholder' }}
       {%- endif -%}
@@ -93,6 +105,10 @@
     position: relative;
     aspect-ratio: 1100 / 1060;
     overflow: hidden;
+  }
+
+  .brute-stores__media picture {
+    display: contents;
   }
 
   .brute-stores__image {
@@ -191,23 +207,41 @@
       display: none;
     }
 
-    /* Desktop: photo on the left, headline and stats on the right */
+    /* Desktop: the photo fills the whole banner and melts into the dark on the right, where the text sits */
     .brute-stores__inner {
+      position: relative;
       max-width: none;
       container-type: normal;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      display: flex;
       align-items: center;
-      min-height: clamp(460px, 42vw, 640px);
+      justify-content: flex-end;
+      min-height: clamp(480px, 42.8vw, 760px);
+      isolation: isolate;
     }
 
     .brute-stores__media {
+      position: absolute;
+      inset: 0;
       aspect-ratio: auto;
-      height: 100%;
+      z-index: -1;
+    }
+
+    .brute-stores__image {
+      object-position: 0% 50%;
     }
 
     .brute-stores__media::after {
-      background: linear-gradient(to right, transparent 55%, var(--bs-bg) 100%);
+      background:
+        linear-gradient(
+          to right,
+          transparent 0%,
+          transparent 30%,
+          rgb(0 0 0 / 0.18) 42%,
+          rgb(0 0 0 / 0.42) 54%,
+          rgb(0 0 0 / 0.66) 66%,
+          rgb(0 0 0 / 0.84) 80%,
+          rgb(0 0 0 / 0.94) 100%
+        );
     }
 
     .brute-stores__logo {
@@ -216,26 +250,30 @@
     }
 
     .brute-stores__content {
+      width: min(50%, 760px);
       margin-top: 0;
-      padding: 48px clamp(24px, 5vw, 90px);
+      padding: 48px clamp(24px, 4vw, 72px);
     }
 
     .brute-stores__content > .brute-stores__heading {
-      font-size: clamp(2rem, 3.4vw, 3.5rem);
+      font-size: clamp(1.75rem, 2.9vw, 3rem);
     }
 
     .brute-stores__stats {
-      margin-top: 40px;
-      gap: 48px;
+      margin-top: 28px;
+      gap: clamp(24px, 4vw, 64px);
     }
 
+    /* Jumbo numbers */
     .brute-stores__stat > .brute-stores__number {
-      font-size: clamp(4rem, 7vw, 7rem);
+      font-size: clamp(6rem, 12.5vw, 13rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
     }
 
     .brute-stores__stat > .brute-stores__number-label {
-      margin-top: 10px;
-      font-size: clamp(0.9375rem, 1.2vw, 1.25rem);
+      margin-top: 12px;
+      font-size: clamp(0.9375rem, 1.25vw, 1.375rem);
     }
   }
 {% endstylesheet %}
@@ -310,6 +348,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image",
+      "info": "Very wide photo with the subject on the left and a dark right side for the text."
     },
     {
       "type": "text",
