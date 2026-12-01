@@ -123,16 +123,19 @@
           "type": "offer",
           "settings": {
             "image": "shopify://shop_images/brute-card-green-pro-pack.jpg",
-            "focus": "bottom",
-            "overlay": "top",
-            "label": "PRO Bundle",
-            "title": "Green PRO PACK",
-            "text": "",
-            "list": "Ароматизатор - Euphoria | €14,00\n66 Кърпи Brut(e) | €2,50 | €5,00\nСпрей за уста 96.7% Organic | €3,50 | €6,50",
+            "focus": "center",
+            "overlay": "top-only",
+            "label": "",
+            "title": "PRO PACK",
+            "text": "Ароматизатор + 66 кърпи + спрей за уста",
+            "list": "",
             "button_label": "Вземи за",
             "price": "€20",
             "compare_price": "€25,50",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/all",
+            "shape": "2 / 3",
+            "title_accent": true,
+            "button_position": "top"
           }
         },
         "offer_4for5": {
@@ -148,7 +151,10 @@
             "button_label": "Само за",
             "price": "€70",
             "compare_price": "€87,50",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/all",
+            "shape": "inherit",
+            "title_accent": false,
+            "button_position": "bottom"
           }
         }
       },
