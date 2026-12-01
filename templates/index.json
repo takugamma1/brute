@@ -30,7 +30,8 @@
         "background_color": "#050f0e",
         "text_color": "#ffffff",
         "accent_color": "#3cc868",
-        "button_text_color": "#07140c"
+        "button_text_color": "#07140c",
+        "image_desktop": "shopify://shop_images/brute-hero-desktop.jpg"
       }
     },
     "brute_best_sellers_card": {

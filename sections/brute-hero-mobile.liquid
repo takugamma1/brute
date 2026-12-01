@@ -7,6 +7,11 @@
 
 {%- liquid
   assign image = section.settings.image
+  assign image_desktop = section.settings.image_desktop
+  assign has_desktop = false
+  if image_desktop != blank
+    assign has_desktop = true
+  endif
   assign uid = 'brute-hero-' | append: section.id
 -%}
 
@@ -46,7 +51,7 @@
 
 <section
   id="{{ uid }}"
-  class="brute-hero{% if section.settings.mobile_only %} brute-hero--mobile-only{% endif %}"
+  class="brute-hero{% if has_desktop %} brute-hero--has-desktop{% elsif section.settings.mobile_only %} brute-hero--mobile-only{% endif %}"
   {% if request.locale.primary and request.locale.iso_code != 'bg' %}lang="bg"{% endif %}
 >
   <div class="brute-hero__inner">
@@ -67,7 +72,14 @@
             assign hero_sizes = '100vw'
           endif
         -%}
-        {%- if section.settings.mobile_only -%}
+        {%- if has_desktop -%}
+          <picture>
+            <source
+              media="(min-width: 750px)"
+              srcset="{{ image_desktop | image_url: width: 1280 }} 1280w, {{ image_desktop | image_url: width: 1920 }} 1920w, {{ image_desktop | image_url: width: 2880 }} 2880w"
+              sizes="100vw"
+            >
+        {%- elsif section.settings.mobile_only -%}
           <picture>
             <source media="(min-width: 750px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
         {%- endif -%}
@@ -82,7 +94,7 @@
             alt: alt,
             class: 'brute-hero__image'
         }}
-        {%- if section.settings.mobile_only -%}
+        {%- if has_desktop or section.settings.mobile_only -%}
           </picture>
         {%- endif -%}
       {%- else -%}
@@ -403,6 +415,45 @@
     .brute-hero--mobile-only {
       display: none;
     }
+
+    /* Desktop: wide photo behind, the same text block in a column on the left */
+    .brute-hero--has-desktop .brute-hero__inner {
+      max-width: none;
+      container-type: normal;
+      display: flex;
+      align-items: center;
+      min-height: min(56.25vw, 88vh);
+      padding: 48px clamp(24px, 6vw, 110px);
+    }
+
+    .brute-hero--has-desktop .brute-hero__inner::after {
+      display: none;
+    }
+
+    .brute-hero--has-desktop .brute-hero__media {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      z-index: -1;
+    }
+
+    .brute-hero--has-desktop .brute-hero__image {
+      object-position: 100% 50%;
+    }
+
+    .brute-hero--has-desktop .brute-hero__media::after {
+      inset: 0;
+      height: auto;
+      background: linear-gradient(to right, var(--bh-bg) 0%, var(--bh-bg) 18%, transparent 62%);
+      opacity: 0.92;
+    }
+
+    .brute-hero--has-desktop .brute-hero__content {
+      container-type: inline-size;
+      width: min(46%, 560px);
+      margin-top: 0;
+      padding: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -441,6 +492,12 @@
       "id": "image",
       "label": "Image",
       "info": "Portrait photo whose bottom fades into the background colour. Recommended 1116 x 1200 px."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image",
+      "info": "Wide photo with the product on the right. When set, the banner also shows on desktop with the text on the left."
     },
     {
       "type": "text",
