@@ -1,0 +1,392 @@
+{%- comment -%}
+  brut(e) partner strip + video tiles.
+  A strip with the partner logo, a "verified partner" line and five stars,
+  then a row of portrait video tiles. A tile opens the video in a
+  full-screen player with a close button in the top right corner.
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = 'brute-videos-' | append: section.id
+  render 'brute-fonts', preload: false
+-%}
+
+<style>
+  #{{ uid }} {
+    --bv-bg: {{ section.settings.background_color }};
+    --bv-text: {{ section.settings.text_color }};
+    --bv-accent: {{ section.settings.accent_color }};
+    --bv-strip: {{ section.settings.strip_color }};
+    --bv-strip-text: {{ section.settings.strip_text_color }};
+    --bv-radius: {{ section.settings.radius }}px;
+    --bv-pad-top: {{ section.settings.padding_top }}px;
+    --bv-pad-bottom: {{ section.settings.padding_bottom }}px;
+  }
+</style>
+
+<div
+  id="{{ uid }}"
+  class="brute-videos{% if section.settings.mobile_only %} brute-videos--mobile-only{% endif %}"
+  data-brute-videos
+  {% if request.locale.primary and request.locale.iso_code != 'bg' %}lang="bg"{% endif %}
+>
+  <div class="brute-videos__strip">
+    {%- if section.settings.logo != blank -%}
+      {%- assign logo_alt = section.settings.logo_text | escape -%}
+      {{
+        section.settings.logo
+        | image_url: width: 300
+        | image_tag: loading: 'lazy', alt: logo_alt, class: 'brute-videos__logo'
+      }}
+    {%- elsif section.settings.logo_text != blank -%}
+      <span class="brute-videos__logo-text">{{ section.settings.logo_text | escape }}</span>
+    {%- endif -%}
+
+    <span class="brute-videos__divider" aria-hidden="true"></span>
+
+    <span class="brute-videos__claim">
+      {%- if section.settings.claim != blank -%}
+        <span class="brute-videos__claim-text">{{ section.settings.claim | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.show_stars -%}
+        <span class="brute-videos__stars" role="img" aria-label="Оценка 5 от 5">
+          {%- for i in (1..5) -%}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.8l3.05 6.9 7.5.7-5.67 4.98 1.67 7.36L12 17.9l-6.55 3.84 1.67-7.36L1.45 9.4l7.5-.7L12 1.8z"/></svg>
+          {%- endfor -%}
+        </span>
+      {%- endif -%}
+    </span>
+  </div>
+
+  <div class="brute-videos__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign video = block.settings.video
+        assign video_src = ''
+        if video != blank
+          for source in video.sources
+            if source.format == 'mp4' and video_src == ''
+              assign video_src = source.url
+            endif
+          endfor
+        endif
+        assign tile_label = block.settings.label | default: 'Пусни видеото'
+      -%}
+      <button
+        type="button"
+        class="brute-videos__tile"
+        data-brute-video="{{ video_src }}"
+        aria-label="{{ tile_label | escape }}"
+        {% if video_src == '' %}disabled{% endif %}
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.poster != blank -%}
+          {{ block.settings.poster | image_url: width: 600 | image_tag: widths: '200, 300, 450, 600', sizes: '(min-width: 750px) 180px, 31vw', loading: 'lazy', alt: '', class: 'brute-videos__poster' }}
+        {%- elsif video != blank and video.preview_image != blank -%}
+          {{ video.preview_image | image_url: width: 600 | image_tag: widths: '200, 300, 450, 600', sizes: '(min-width: 750px) 180px, 31vw', loading: 'lazy', alt: '', class: 'brute-videos__poster' }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'brute-videos__poster brute-videos__placeholder' }}
+        {%- endif -%}
+        <span class="brute-videos__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1L9.42 5.1a.6.6 0 0 0-.92.5z"/></svg>
+        </span>
+      </button>
+    {%- endfor -%}
+  </div>
+
+  <dialog class="brute-videos__dialog" data-brute-video-dialog aria-label="Видео">
+    <button type="button" class="brute-videos__close" data-brute-video-close aria-label="Затвори">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <video class="brute-videos__player" data-brute-video-player controls playsinline preload="none"></video>
+  </dialog>
+</div>
+
+{% stylesheet %}
+  .brute-videos {
+    background-color: var(--bv-bg);
+    color: var(--bv-text);
+    padding: var(--bv-pad-top) 16px var(--bv-pad-bottom);
+    font-feature-settings: 'locl' 0;
+  }
+
+  .brute-videos__strip {
+    max-width: 560px;
+    margin: 0 auto 14px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border-radius: var(--bv-radius);
+    background: var(--bv-strip);
+    color: var(--bv-strip-text);
+  }
+
+  .brute-videos__logo {
+    flex: none;
+    width: auto;
+    height: 30px;
+    max-width: 110px;
+    object-fit: contain;
+  }
+
+  .brute-videos__logo-text {
+    flex: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 1.625rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .brute-videos__divider {
+    flex: none;
+    width: 1px;
+    height: 30px;
+    background: currentColor;
+    opacity: 0.25;
+  }
+
+  .brute-videos__claim {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .brute-videos__claim-text {
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .brute-videos__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--bv-accent);
+  }
+
+  .brute-videos__stars svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+
+  .brute-videos__grid {
+    max-width: 560px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .brute-videos__tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--bv-radius);
+    overflow: hidden;
+    background: #111614;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .brute-videos__tile:disabled {
+    cursor: default;
+  }
+
+  .brute-videos__tile:focus-visible {
+    outline: 2px solid var(--bv-accent);
+    outline-offset: 2px;
+  }
+
+  .brute-videos__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brute-videos__placeholder {
+    fill: #2b3633;
+  }
+
+  .brute-videos__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bv-accent);
+    box-shadow: 0 2px 14px rgb(0 0 0 / 0.35);
+    transition: transform 0.15s ease;
+  }
+
+  .brute-videos__play svg {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+  }
+
+  .brute-videos__tile:active .brute-videos__play {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+
+  .brute-videos__dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .brute-videos__dialog::backdrop {
+    background: #000;
+  }
+
+  .brute-videos__player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+
+  .brute-videos__close {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .brute-videos__close svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brute-videos__close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .brute-videos--mobile-only {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brute-videos__play {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function init(root) {
+      if (root.dataset.bruteVideosReady) return;
+      root.dataset.bruteVideosReady = '1';
+      var dialog = root.querySelector('[data-brute-video-dialog]');
+      var player = root.querySelector('[data-brute-video-player]');
+      var close = root.querySelector('[data-brute-video-close]');
+      if (!dialog || !player || typeof dialog.showModal !== 'function') return;
+
+      function stop() {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }
+
+      root.querySelectorAll('[data-brute-video]').forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          var src = tile.getAttribute('data-brute-video');
+          if (!src) return;
+          player.src = src;
+          dialog.showModal();
+          var playing = player.play();
+          if (playing && playing.catch) playing.catch(function () {});
+        });
+      });
+
+      close.addEventListener('click', function () {
+        dialog.close();
+      });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', stop);
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-brute-videos]').forEach(init);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+    else initAll();
+    document.addEventListener('shopify:section:load', initAll);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "brut(e) partner videos",
+  "tag": "div",
+  "class": "brute-videos-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
+    { "type": "header", "content": "Partner strip" },
+    { "type": "image_picker", "id": "logo", "label": "Partner logo", "info": "Upload the partner's official logo. Until then the text below is shown." },
+    { "type": "text", "id": "logo_text", "label": "Partner name", "default": "OMV" },
+    { "type": "text", "id": "claim", "label": "Text", "default": "Проверен партньор" },
+    { "type": "checkbox", "id": "show_stars", "label": "Show 5 stars", "default": true },
+    { "type": "header", "content": "Style" },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 28 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#0B0F0E" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "strip_color", "label": "Strip background", "default": "#FFFFFF" },
+    { "type": "color", "id": "strip_text_color", "label": "Strip text and partner name", "default": "#0A2A5E" },
+    { "type": "color", "id": "accent_color", "label": "Play button and stars", "default": "#2FB457" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video" },
+        { "type": "image_picker", "id": "poster", "label": "Cover image", "info": "Optional. The video's own preview is used when empty." },
+        { "type": "text", "id": "label", "label": "Accessible label", "default": "Пусни видеото" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "brut(e) partner videos", "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }] }]
+}
+{% endschema %}
