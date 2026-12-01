@@ -88,14 +88,14 @@
         "card_propack": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/brute-card-green-pro-pack.jpg",
-            "title": "Green PRO PACK",
-            "subtitle": "",
-            "list": "Ароматизатор - Euphoria | €14,00\n66 Кърпи Brut(e) | €2,50 | €5,00\nСпрей за уста 96.7% Organic | €3,50 | €6,50",
-            "content_position": "top",
+            "image": "shopify://shop_images/brute-card-pro-diffusers.jpg",
+            "title": "Професионални дифузери",
+            "subtitle": "Брутална дълготрайност",
+            "list": "",
+            "content_position": "bottom",
             "button_label": "Само за",
-            "price": "€20",
-            "compare_price": "€25,50",
+            "price": "€8,80",
+            "compare_price": "€11,00",
             "link": "shopify://collections/all"
           }
         }
