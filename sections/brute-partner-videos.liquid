@@ -57,6 +57,26 @@
     </span>
   </div>
 
+  <div class="brute-videos__body{% if section.settings.about_heading != blank or section.settings.about_text != blank %} brute-videos__body--with-about{% endif %}">
+    {%- if section.settings.about_heading != blank or section.settings.about_text != blank -%}
+      <div class="brute-videos__about">
+        {%- if section.settings.about_eyebrow != blank -%}
+          <p class="brute-videos__about-eyebrow">{{ section.settings.about_eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.about_heading != blank -%}
+          <h2 class="brute-videos__about-heading">{{ section.settings.about_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.about_text != blank -%}
+          <p class="brute-videos__about-text">{{ section.settings.about_text | escape | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if section.settings.about_button_label != blank -%}
+          <a class="brute-videos__about-button" {% if section.settings.about_button_link != blank %}href="{{ section.settings.about_button_link }}"{% else %}role="link" aria-disabled="true"{% endif %}>
+            {{- section.settings.about_button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
   <div class="brute-videos__grid">
     {%- for block in section.blocks -%}
       {%- liquid
@@ -91,6 +111,8 @@
         </span>
       </button>
     {%- endfor -%}
+  </div>
+
   </div>
 
   <dialog class="brute-videos__dialog" data-brute-video-dialog aria-label="Видео">
@@ -178,6 +200,66 @@
     width: 15px;
     height: 15px;
     fill: currentColor;
+  }
+
+  .brute-videos__about {
+    max-width: 560px;
+    margin: 4px auto 22px;
+    color: var(--bv-about-text, #0b0f0e);
+  }
+
+  .brute-videos__about > .brute-videos__about-eyebrow {
+    margin: 0 0 8px;
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: #0b7a3b;
+  }
+
+  .brute-videos__about > .brute-videos__about-heading {
+    margin: 0;
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.75rem, 8.4vw, 3.5rem);
+    line-height: 1.08;
+    text-transform: uppercase;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  .brute-videos__about > .brute-videos__about-text {
+    margin: 12px 0 0;
+    font-family: 'brute Montserrat', 'brute Montserrat fallback', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: inherit;
+  }
+
+  .brute-videos__about-button {
+    margin-top: 18px;
+    min-height: 50px;
+    padding: 10px 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--bv-accent);
+    color: #07140c;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'brute Oswald', 'brute Oswald fallback', 'Arial Narrow', sans-serif;
+    font-weight: 500;
+    font-size: 1.0625rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .brute-videos__about-button:focus-visible {
+    outline: 2px solid #0b0f0e;
+    outline-offset: 2px;
   }
 
   .brute-videos__grid {
@@ -340,6 +422,48 @@
       gap: 16px;
     }
 
+    /* Text column on the left, video tiles on the right */
+    .brute-videos__body--with-about {
+      max-width: 1400px;
+      margin-inline: auto;
+      padding-inline: clamp(8px, 3vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 80px);
+    }
+
+    .brute-videos__body--with-about .brute-videos__about {
+      max-width: 520px;
+      margin: 0;
+    }
+
+    .brute-videos__body--with-about .brute-videos__grid {
+      max-width: none;
+      margin: 0;
+    }
+
+    .brute-videos__about > .brute-videos__about-eyebrow {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .brute-videos__about > .brute-videos__about-heading {
+      font-size: clamp(2.25rem, 3.6vw, 3.75rem);
+    }
+
+    .brute-videos__about > .brute-videos__about-text {
+      margin-top: 18px;
+      font-size: clamp(1rem, 1.15vw, 1.125rem);
+    }
+
+    .brute-videos__about-button {
+      margin-top: 28px;
+      min-height: 56px;
+      padding: 12px 36px;
+      font-size: 1.1875rem;
+    }
+
     .brute-videos__play {
       width: 64px;
       height: 64px;
@@ -454,6 +578,35 @@
       "id": "strip_full_width",
       "label": "Strip spans the full screen width",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "About text"
+    },
+    {
+      "type": "text",
+      "id": "about_eyebrow",
+      "label": "Small line"
+    },
+    {
+      "type": "text",
+      "id": "about_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "Paragraph"
+    },
+    {
+      "type": "text",
+      "id": "about_button_label",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "about_button_link",
+      "label": "Button link"
     },
     {
       "type": "header",
