@@ -217,7 +217,7 @@
         "strip_color": "#00234d",
         "strip_text_color": "#ffffff",
         "accent_color": "#2fb457",
-        "logo": "shopify://shop_images/omv-logo-navy.png",
+        "logo": "shopify://shop_images/omv-logo-transparent.png",
         "strip_full_width": true
       }
     },
