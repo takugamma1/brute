@@ -6,6 +6,11 @@
 
 {%- liquid
   assign image = section.settings.image
+  assign image_desktop = section.settings.image_desktop
+  assign has_desktop = false
+  if image_desktop != blank
+    assign has_desktop = true
+  endif
   assign uid = 'brute-card-' | append: section.id
   render 'brute-fonts', preload: false
 -%}
@@ -22,7 +27,7 @@
   }
 </style>
 
-<div id="{{ uid }}" class="brute-card{% if section.settings.mobile_only %} brute-card--mobile-only{% endif %}"{% if request.locale.primary and request.locale.iso_code != 'bg' %} lang="bg"{% endif %}>
+<div id="{{ uid }}" class="brute-card{% if has_desktop %} brute-card--has-desktop{% elsif section.settings.mobile_only %} brute-card--mobile-only{% endif %}"{% if request.locale.primary and request.locale.iso_code != 'bg' %} lang="bg"{% endif %}>
   {%- if section.settings.heading != blank -%}
     <h2 class="brute-card__heading">{{ section.settings.heading | escape }}</h2>
   {%- endif -%}
@@ -34,6 +39,14 @@
   {%- endif -%}
     {%- if image != blank -%}
       {%- assign alt = section.settings.image_alt | default: image.alt | escape -%}
+      {%- if has_desktop -%}
+        <picture>
+          <source
+            media="(min-width: 750px)"
+            srcset="{{ image_desktop | image_url: width: 1400 }} 1400w, {{ image_desktop | image_url: width: 2000 }} 2000w, {{ image_desktop | image_url: width: 3000 }} 3000w"
+            sizes="100vw"
+          >
+      {%- endif -%}
       {{
         image
         | image_url: width: 1400
@@ -44,6 +57,9 @@
           alt: alt,
           class: 'brute-card__image'
       }}
+      {%- if has_desktop -%}
+        </picture>
+      {%- endif -%}
     {%- else -%}
       {{ 'image' | placeholder_svg_tag: 'brute-card__image brute-card__placeholder' }}
     {%- endif -%}
@@ -156,9 +172,61 @@
     color: var(--bc-heading);
   }
 
+  .brute-card__frame picture {
+    display: contents;
+  }
+
   @media screen and (min-width: 750px) {
     .brute-card--mobile-only {
       display: none;
+    }
+
+    /* Desktop: a wide, low strip with the text on the left */
+    .brute-card--has-desktop .brute-card__frame {
+      max-width: none;
+      aspect-ratio: auto;
+      height: clamp(210px, 13.5vw, 300px);
+      container-type: normal;
+    }
+
+    .brute-card--has-desktop .brute-card__frame {
+      background: #000;
+    }
+
+    /* The photo keeps its full height on the right; its left edge fades to black */
+    .brute-card--has-desktop .brute-card__image {
+      inset: 0 0 0 auto;
+      width: auto;
+      max-width: none;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brute-card--has-desktop .brute-card__frame::after {
+      inset: 0;
+      background: none;
+    }
+
+    .brute-card--has-desktop .brute-card__caption {
+      top: 50%;
+      bottom: auto;
+      left: clamp(24px, 3vw, 56px);
+      right: auto;
+      transform: translateY(-50%);
+    }
+
+    .brute-card--has-desktop .brute-card__caption > .brute-card__title {
+      font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+    }
+
+    .brute-card--has-desktop .brute-card__caption > .brute-card__text {
+      margin-top: 6px;
+      font-size: clamp(1rem, 1.3vw, 1.375rem);
+    }
+
+    .brute-card--has-desktop > .brute-card__heading {
+      max-width: none;
+      font-size: clamp(2rem, 3.2vw, 3.25rem);
     }
   }
 {% endstylesheet %}
@@ -179,6 +247,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image",
+      "info": "Very wide photo (about 7:1). When set, the card also shows on desktop as a low strip."
     },
     {
       "type": "text",

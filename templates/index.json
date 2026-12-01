@@ -50,7 +50,8 @@
         "padding_bottom": 24,
         "background_color": "#ffffff",
         "text_color": "#ffffff",
-        "heading_color": "#000000"
+        "heading_color": "#000000",
+        "image_desktop": "shopify://shop_images/brute-best-sellers-desktop.jpg"
       }
     },
     "brute_product_cards": {
