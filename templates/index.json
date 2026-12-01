@@ -444,28 +444,35 @@
           "type": "logo",
           "settings": {
             "use_brute_logo": true,
-            "name": "brut(e)"
+            "name": "brut(e)",
+            "scale": 110
           }
         },
         "logo_iron": {
           "type": "logo",
           "settings": {
             "use_brute_logo": false,
-            "name": "Iron Import"
+            "name": "Iron Import",
+            "image": "shopify://shop_images/partner-iron-import.png",
+            "scale": 130
           }
         },
         "logo_carbox": {
           "type": "logo",
           "settings": {
             "use_brute_logo": false,
-            "name": "Carbox"
+            "name": "Carbox",
+            "image": "shopify://shop_images/partner-carbox.png",
+            "scale": 70
           }
         },
         "logo_autograph": {
           "type": "logo",
           "settings": {
             "use_brute_logo": false,
-            "name": "Auto Graph Detailing"
+            "name": "Auto Graph Detailing",
+            "image": "shopify://shop_images/partner-auto-graph-detailing.png",
+            "scale": 150
           }
         }
       },

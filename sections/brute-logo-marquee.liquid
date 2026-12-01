@@ -22,7 +22,7 @@
 
 {%- capture marquee_items -%}
   {%- for block in section.blocks -%}
-    <li class="brute-marquee__item">
+    <li class="brute-marquee__item" style="--bm-scale: {{ block.settings.scale | divided_by: 100.0 }};">
       {%- if block.settings.use_brute_logo -%}
         <img class="brute-marquee__logo" src="{{ 'brute-logo-white.png' | asset_url }}" alt="brut(e)" width="804" height="335" loading="lazy">
       {%- elsif block.settings.image != blank -%}
@@ -80,7 +80,7 @@
   .brute-marquee__logo {
     display: block;
     width: auto;
-    height: var(--bm-height);
+    height: calc(var(--bm-height) * var(--bm-scale, 1));
     max-width: none;
     object-fit: contain;
   }
@@ -125,25 +125,117 @@
   "class": "brute-marquee-section",
   "max_blocks": 12,
   "settings": [
-    { "type": "checkbox", "id": "mobile_only", "label": "Show on mobile only", "default": true },
-    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 60, "step": 2, "unit": "px", "default": 34 },
-    { "type": "range", "id": "gap", "label": "Space between logos", "min": 16, "max": 80, "step": 4, "unit": "px", "default": 44 },
-    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 6, "max": 40, "step": 2, "unit": "s", "default": 16 },
-    { "type": "range", "id": "padding", "label": "Space above and below", "min": 8, "max": 48, "step": 2, "unit": "px", "default": 20 },
-    { "type": "color", "id": "background_color", "label": "Background", "default": "#000000" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" }
+    {
+      "type": "checkbox",
+      "id": "mobile_only",
+      "label": "Show on mobile only",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Space between logos",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Seconds per loop",
+      "min": 6,
+      "max": 40,
+      "step": 2,
+      "unit": "s",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Space above and below",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#FFFFFF"
+    }
   ],
   "blocks": [
     {
       "type": "logo",
       "name": "Logo",
       "settings": [
-        { "type": "checkbox", "id": "use_brute_logo", "label": "Use the brut(e) logo", "default": false },
-        { "type": "image_picker", "id": "image", "label": "Logo image", "info": "White or light logo on a transparent background works best." },
-        { "type": "text", "id": "name", "label": "Name", "info": "Shown as text until a logo image is set.", "default": "Partner" }
+        {
+          "type": "checkbox",
+          "id": "use_brute_logo",
+          "label": "Use the brut(e) logo",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo image",
+          "info": "White or light logo on a transparent background works best."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "info": "Shown as text until a logo image is set.",
+          "default": "Partner"
+        },
+        {
+          "type": "range",
+          "id": "scale",
+          "label": "Size",
+          "min": 50,
+          "max": 200,
+          "step": 10,
+          "unit": "%",
+          "default": 100
+        }
       ]
     }
   ],
-  "presets": [{ "name": "brut(e) logo marquee", "blocks": [{ "type": "logo" }, { "type": "logo" }, { "type": "logo" }] }]
+  "presets": [
+    {
+      "name": "brut(e) logo marquee",
+      "blocks": [
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
